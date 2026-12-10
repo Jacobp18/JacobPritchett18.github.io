@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Jacob Pritchett — Baylor University marketing student."
+    />
+    <title>Jacob Pritchett | Sports Marketing</title>
+    <style>
+      :root {
+        --green: #1f6b45;
+        --green-dark: #164b33;
+        --green-light: #dfeee5;
+        --cream: #f7f8f4;
+        --ink: #1e2823;
+        --muted: #627068;
+        --white: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--cream);
+        font-family: Arial, Helvetica, sans-serif;
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .container {
+        width: min(1120px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 1px solid rgba(31, 107, 69, 0.12);
+        background: rgba(247, 248, 244, 0.94);
+        backdrop-filter: blur(10px);
+      }
+
+      nav .container {
+        min-height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        color: var(--green-dark);
+        font-size: 1.15rem;
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 22px;
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        font-size: 0.95rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .nav-links a:hover {
+        color: var(--green);
+      }
+
+      .hero {
+        min-height: 620px;
+        display: grid;
+        align-items: center;
+        background:
+          linear-gradient(110deg, rgba(247, 248, 244, 0.97) 48%, rgba(223, 238, 229, 0.3)),
+          url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=80");
+        background-position: center;
+        background-size: cover;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 0.75fr;
+        align-items: center;
+        gap: 60px;
+        padding: 80px 0;
+      }
+
+      .eyebrow {
+        color: var(--green);
+        font-size: 0.82rem;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        line-height: 1.12;
+      }
+
+      h1 {
+        max-width: 780px;
+        margin: 14px 0 20px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(3.2rem, 8vw, 6.7rem);
+        letter-spacing: -0.055em;
+      }
+
+      .hero h1 span {
+        color: var(--green);
+      }
+
+      .hero-copy {
+        max-width: 620px;
+        margin: 0 0 30px;
+        color: var(--muted);
+        font-size: 1.12rem;
+      }
+
+      .hero-card {
+        min-height: 330px;
+        padding: 38px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-radius: 4px;
+        color: var(--white);
+        background: var(--green);
+        box-shadow: 22px 22px 0 var(--green-light);
+      }
+
+      .hero-card strong {
+        display: block;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 2.8rem;
+        line-height: 1;
+      }
+
+      .hero-card p {
+        margin: 18px 0 0;
+        color: rgba(255, 255, 255, 0.82);
+      }
+
+      .button-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .button {
+        display: inline-block;
+        padding: 12px 18px;
+        border: 1px solid var(--green);
+        border-radius: 2px;
+        color: var(--white);
+        background: var(--green);
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      .button.secondary {
+        color: var(--green);
+        background: transparent;
+      }
+
+      section {
+        padding: 90px 0;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 30px;
+        margin-bottom: 38px;
+      }
+
+      .section-heading h2 {
+        margin: 8px 0 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.2rem, 5vw, 4rem);
+        letter-spacing: -0.04em;
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 70px;
+      }
+
+      .large-copy {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.5rem, 3vw, 2.25rem);
+        line-height: 1.35;
+      }
+
+      .about-details {
+        display: grid;
+        gap: 18px;
+      }
+
+      .detail {
+        padding-bottom: 18px;
+        border-bottom: 1px solid #d7ded9;
+      }
+
+      .detail strong {
+        display: block;
+        color: var(--green);
+        font-size: 0.78rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .resume {
+        background: var(--white);
+      }
+
+      .resume-grid {
+        display: grid;
+        grid-template-columns: 0.7fr 1.3fr;
+        gap: 70px;
+      }
+
+      .resume-sidebar {
+        position: sticky;
+        top: 112px;
+        align-self: start;
+      }
+
+      .resume-sidebar h2 {
+        margin: 8px 0 18px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 3.2rem;
+        letter-spacing: -0.04em;
+      }
+
+      .resume-contact {
+        margin: 0 0 20px;
+        color: var(--muted);
+        font-size: 0.92rem;
+        overflow-wrap: anywhere;
+      }
+
+      .resume-content {
+        display: grid;
+        gap: 38px;
+      }
+
+      .resume-block {
+        padding-bottom: 38px;
+        border-bottom: 1px solid #dde3df;
+      }
+
+      .resume-block:last-child {
+        border-bottom: 0;
+      }
+
+      .resume-block h3 {
+        margin: 0 0 20px;
+        color: var(--green);
+        font-size: 0.8rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .resume-block > p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .entry {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 20px;
+      }
+
+      .entry + .entry {
+        margin-top: 24px;
+      }
+
+      .entry-date {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .entry h4 {
+        margin: 0 0 6px;
+        font-size: 1.15rem;
+      }
+
+      .entry ul,
+      .resume-block ul {
+        margin: 8px 0 0;
+        padding-left: 20px;
+        color: var(--muted);
+      }
+
+      .entry li + li {
+        margin-top: 5px;
+      }
+
+      .skill-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .skill-list span {
+        padding: 8px 12px;
+        border-radius: 999px;
+        color: var(--green-dark);
+        background: var(--green-light);
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      .interests-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .interest-card {
+        min-height: 280px;
+        display: flex;
+        align-items: end;
+        padding: 24px;
+        border-radius: 3px;
+        color: var(--white);
+        background-color: var(--green);
+        background-position: center;
+        background-size: cover;
+        overflow: hidden;
+        position: relative;
+        isolation: isolate;
+      }
+
+      .interest-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(180deg, transparent 45%, rgba(10, 54, 32, 0.82));
+      }
+
+      .interest-card h3 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.8rem;
+      }
+
+      .outdoors {
+        background-image: url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80");
+      }
+
+      .sports {
+        background-image: url("https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=80");
+      }
+
+      .travel {
+        background-image: url("https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=80");
+      }
+
+      footer {
+        padding: 34px 0;
+        color: var(--white);
+        background: var(--green-dark);
+      }
+
+      footer .container {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      footer a {
+        color: var(--white);
+      }
+
+      @media (max-width: 780px) {
+        .nav-links a:not(:last-child) {
+          display: none;
+        }
+
+        .hero-grid,
+        .about-grid,
+        .resume-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-grid {
+          gap: 34px;
+        }
+
+        .hero-card {
+          min-height: 240px;
+        }
+
+        .resume-sidebar {
+          position: static;
+        }
+
+        .entry {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+
+        .interests-grid {
+          grid-template-columns: 1fr;
+        }
+
+        footer .container,
+        .section-heading {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav aria-label="Main navigation">
+      <div class="container">
+        <a class="brand" href="#top">JP</a>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#resume">Resume</a>
+          <a href="#interests">Interests</a>
+          <a href="mailto:Jacobhpritchett@gmail.com">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <main id="top">
+      <header class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">Baylor University · Junior</span>
+            <h1>Jacob <span>Pritchett.</span></h1>
+            <p class="hero-copy">
+              Baylor marketing student with leadership, communication, and
+              relationship-building experience in athletics, customer service,
+              and team environments.
+            </p>
+            <div class="button-row">
+              <a class="button" href="#resume">View Resume</a>
+              <a class="button secondary" href="mailto:Jacobhpritchett@gmail.com">
+                Get in Touch
+              </a>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="Quick profile">
+            <strong>Building<br />Connections.</strong>
+            <p>
+              Pursuing a bachelor’s degree in marketing with an interest in
+              sports marketing and professional development.
+            </p>
+          </aside>
+        </div>
+      </header>
+
+      <section id="about">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Career Profile</span>
+              <h2>Leadership, teamwork, and growth</h2>
+            </div>
+          </div>
+
+          <div class="about-grid">
+            <p class="large-copy">
+              I am a Baylor business student pursuing a degree in marketing,
+              with a passion for sports, athletics, relationship-building,
+              and helping teams achieve shared goals.
+            </p>
+
+            <div class="about-details">
+              <div class="detail">
+                <strong>Education</strong>
+                <span>Baylor University — Marketing major</span>
+              </div>
+              <div class="detail">
+                <strong>Expected Graduation</strong>
+                <span>May 2028</span>
+              </div>
+              <div class="detail">
+                <strong>Leadership</strong>
+                <span>Lead lifeguard and team-oriented coach</span>
+              </div>
+              <div class="detail">
+                <strong>Email</strong>
+                <a href="mailto:Jacobhpritchett@gmail.com">
+                  Jacobhpritchett@gmail.com
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="resume" id="resume">
+        <div class="container resume-grid">
+          <aside class="resume-sidebar">
+            <span class="eyebrow">Experience & Education</span>
+            <h2>Resume</h2>
+            <p class="resume-contact">
+              123-435-768<br />
+              <a href="mailto:Jacobhpritchett@gmail.com">Jacobhpritchett@gmail.com</a><br />
+              <a href="https://www.linkedin.com/in/yourURL">LinkedIn</a>
+            </p>
+          </aside>
+
+          <div class="resume-content">
+            <article class="resume-block">
+              <h3>Career Profile</h3>
+              <p>
+                Baylor business student pursuing a bachelor’s degree in
+                marketing, with strong leadership, communication, and
+                relationship-building skills. Known for pursuing meaningful
+                relationships, supporting team members, and taking a synergistic
+                approach to meeting shared goals. Experienced in using conflict
+                resolution and professional conduct to support successful
+                outcomes.
+              </p>
+            </article>
+
+            <article class="resume-block">
+              <h3>Education</h3>
+              <div class="entry">
+                <div class="entry-date">May 2028</div>
+                <div>
+                  <h4>Baylor University — Waco, Texas</h4>
+                  <ul>
+                    <li>Bachelor’s degree in Marketing</li>
+                    <li>Sports Marketing</li>
+                    <li>GPA: 3.38</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="resume-block">
+              <h3>Experience</h3>
+
+              <div class="entry">
+                <div class="entry-date">July 2024 – July 2026</div>
+                <div>
+                  <h4>Mover — Gary’s TLC · Waco, Texas</h4>
+                  <ul>
+                    <li>Safely transported valuable household and business items through careful wrapping and boxing.</li>
+                    <li>Managed invoices accurately to help customers feel confident and satisfied with their bills.</li>
+                    <li>Operated industrial box trucks, including ramp hydraulics, while ensuring safe and timely delivery.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="entry">
+                <div class="entry-date">July 2023 – November 2023</div>
+                <div>
+                  <h4>Hitting Coach — D-BAT · Waco, Texas</h4>
+                  <ul>
+                    <li>Evaluated young athletes’ swings and mechanics, improving their abilities and confidence.</li>
+                    <li>Demonstrated proper training methods to help athletes become more fundamentally sound.</li>
+                    <li>Provided individualized instruction that helped players make progress in their development.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="entry">
+                <div class="entry-date">July 2022 – September 2022</div>
+                <div>
+                  <h4>Lifeguard — Robinson Community Pool · Robinson, Texas</h4>
+                  <ul>
+                    <li>Monitored swimmers and pool activities to promote safety and encourage adherence to rules.</li>
+                    <li>Coordinated with other lifeguards to maintain effective supervision of guests.</li>
+                    <li>Inspected pool equipment and facilities to ensure compliance with safety standards.</li>
+                    <li>Served as lead lifeguard.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article class="resume-block">
+              <h3>Skills</h3>
+              <div class="skill-list" aria-label="Technical and professional skills">
+                <span>Microsoft Excel</span>
+                <span>Microsoft Word</span>
+                <span>Microsoft PowerPoint</span>
+                <span>Leadership</span>
+                <span>Communication</span>
+                <span>Teamwork</span>
+                <span>Conflict Resolution</span>
+              </div>
+            </article>
+
+            <article class="resume-block">
+              <h3>Additional Experience</h3>
+              <ul>
+                <li><strong>Organizations:</strong> No Limitations Waco</li>
+                <li><strong>Volunteer:</strong> Habitat for Humanity Waco</li>
+                <li><strong>Volunteer:</strong> Humane Society of Central Texas</li>
+                <li><strong>Interests:</strong> Baseball, athletics, outdoor recreation, networking, and professional development</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="interests">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Beyond the Classroom</span>
+              <h2>What inspires me</h2>
+            </div>
+          </div>
+
+          <div class="interests-grid">
+            <article class="interest-card outdoors">
+              <h3>Outdoors</h3>
+            </article>
+            <article class="interest-card sports">
+              <h3>Sports</h3>
+            </article>
+            <article class="interest-card travel">
+              <h3>Travel</h3>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <span>© <span id="year"></span> Jacob Pritchett</span>
+        <a href="mailto:Jacobhpritchett@gmail.com">
+          Jacobhpritchett@gmail.com
+        </a>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
